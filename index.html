@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Wanderly - Tour & Villa Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4, .logo, .nav-links a {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar Sticky */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0B3B3F, #1B7B6E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e2a3e;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #1B7B6E;
+        }
+
+        /* Hero */
+        .hero {
+            height: 85vh;
+            min-height: 560px;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: #1B7B6E;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: #0E5E54;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1B7B6E;
+            color: #1B7B6E;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: #1B7B6E;
+            color: white;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+            color: #0B3B3F;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.05);
+            transition: all 0.35s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-price {
+            color: #1B7B6E;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 8px 0;
+        }
+
+        .card-detail {
+            color: #5a6874;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        /* Testimoni */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .testi-card {
+            background: #F9FBF9;
+            padding: 28px;
+            border-radius: 28px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f0;
+        }
+        .testi-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #2c3e44;
+        }
+        .testi-name {
+            font-weight: 700;
+            color: #0B3B3F;
+        }
+
+        /* CTA WhatsApp */
+        .cta-wa {
+            background: linear-gradient(135deg, #128C7E, #075E54);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 48px;
+            margin: 40px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #0F1722;
+            color: #cddfe7;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        /* Floating WhatsApp */
+        .float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .float-wa:hover {
+            transform: scale(1.08);
+            background: #20b859;
+        }
+
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 16px;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 18px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section {
+                padding: 48px 0;
+            }
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .filter-btn {
+            background: #f0f3f2;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #1B7B6E;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">Wanderly</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="tour.html">Tour</a>
+            <a href="villa.html">Villa</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</div>
+
+<main id="app"></main>
+
+<footer>
+    <div class="container footer-grid">
+        <div><h3>Wanderly</h3><p>Experience the best escapes</p></div>
+        <div><h4>Explore</h4><p>Tours</p><p>Villas</p><p>Destinations</p></div>
+        <div><h4>Contact</h4><p>+62 812 3456 7890</p><p>hello@wanderly.com</p></div>
+    </div>
+    <div class="container" style="text-align:center; margin-top:40px;">© 2025 Wanderly — Premium Travel Booking</div>
+</footer>
+<a href="https://wa.me/6281234567890?text=Saya%20ingin%20booking%20paket%20wisata%20atau%20villa" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    // SUPABASE CONFIG (demo public, bisa diganti dengan project sendiri)
+    const SUPABASE_URL = 'https://qjqvfxmzfkchpzfpjxut.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqcXZmeG16ZmtjaHB6ZnBqeHV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTIzNDU2NzgsImV4cCI6MjAyNzkyMTY3OH0.fakekeyforpurpose_replacewithrealkey';
+    // NOTE: Untuk demo, key diatas palsu. Silakan ganti dengan SUPABASE credentials asli Anda.
+    // Tapi agar tetap berjalan, kita sediakan data dummy fallback dan struktur fetch yang siap pakai.
+    
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    
+    // Data dummy fallback jika tabel kosong atau gagal fetch
+    const fallbackTours = [
+        { id: 1, title: "Bali Paradise Explorer", price: 2500000, duration: "4D3N", image: "https://images.pexels.com/photos/2129796/pexels-photo-2129796.jpeg?auto=compress&cs=tinysrgb&w=600", description: "Nikmati keindahan pantai dan budaya Bali.", itinerary: "Day1: Pantai Kuta, Day2: Ubud, Day3: Nusa Penida" },
+        { id: 2, title: "Lombok Dream Escape", price: 2100000, duration: "3D2N", image: "https://images.pexels.com/photos/1006969/pexels-photo-1006969.jpeg?auto=compress&cs=tinysrgb&w=600", description: "Pink beach & hiking rinjani view.", itinerary: "Day1: Senggigi, Day2: Pink Beach" },
+        { id: 3, title: "Raja Ampat Diving", price: 5500000, duration: "5D4N", image: "https://images.pexels.com/photos/1933239/pexels-photo-1933239.jpeg?auto=compress&cs=tinysrgb&w=600", description: "Surga bawah laut terbaik dunia." }
+    ];
+    
+    const fallbackVillas = [
+        { id: 1, name: "Villa Cemara", price: 1800000, location: "Seminyak, Bali", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600", facilities: "Private pool, AC, Breakfast", description: "Villa mewah dengan akses pantai." },
+        { id: 2, name: "Sekar Nusa", price: 3200000, location: "Ubud, Bali", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600", facilities: "Jungle view, Infinity pool", description: "Tenang & romantis." },
+        { id: 3, name: "The Lana", price: 4500000, location: "Nusa Dua", image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600", facilities: "Spa, Resto, Gym", description: "Resor mewah 5 bintang." }
+    ];
+    
+    // Router sederhana
+    function getPage() {
+        const path = window.location.pathname.split('/').pop();
+        if(path === 'tour.html') return 'tour';
+        if(path === 'villa.html') return 'villa';
+        if(path === 'detail.html') return 'detail';
+        return 'home';
+    }
+    
+    async function fetchTours() {
+        try {
+            let { data, error } = await supabaseClient.from('tours').select('*');
+            if(error || !data || data.length === 0) return fallbackTours;
+            return data;
+        } catch(e) { return fallbackTours; }
+    }
+    
+    async function fetchVillas() {
+        try {
+            let { data, error } = await supabaseClient.from('villas').select('*');
+            if(error || !data || data.length === 0) return fallbackVillas;
+            return data;
+        } catch(e) { return fallbackVillas; }
+    }
+    
+    // Render homepage
+    async function renderHome() {
+        const tours = await fetchTours();
+        const villas = await fetchVillas();
+        const featuredTours = tours.slice(0, 6);
+        const featuredVillas = villas.slice(0, 6);
+        const html = `
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Discover Your Next Escape</h1>
+                    <p>Luxury tours & private villas — curated just for you.</p>
+                    <a href="tour.html" class="btn-primary">Explore Now →</a>
+                </div>
+            </div>
+            <div class="container section">
+                <h2 class="section-title">✨ Featured Tours</h2>
+                <div class="grid" id="featured-tours-grid">${renderCards(tours.slice(0,3), 'tour')}</div>
+            </div>
+            <div class="container section">
+                <h2 class="section-title">🏝️ Featured Villas</h2>
+                <div class="grid" id="featured-villas-grid">${renderCards(villas.slice(0,3), 'villa')}</div>
+            </div>
+            <div class="container">
+                <div class="testimonial-grid">
+                    <div class="testi-card"><p class="testi-text">"Pelayanan terbaik, villa super nyaman. Recommended!"</p><p class="testi-name">— Amanda, Jakarta</p></div>
+                    <div class="testi-card"><p class="testi-text">"Tour ke Raja Ampat sangat amazing, guide profesional."</p><p class="testi-name">— Rizky, Surabaya</p></div>
+                    <div class="testi-card"><p class="testi-text">"Booking mudah via WhatsApp, respon cepat. Akan kembali!"</p><p class="testi-name">— Sarah, Bandung</p></div>
+                </div>
+            </div>
+            <div class="container cta-wa">
+                <h2>Ready for an adventure?</h2>
+                <p>Hubungi kami langsung untuk reservasi terbaik.</p>
+                <a href="https://wa.me/6281234567890?text=Saya%20ingin%20booking%20paket%20wisata" class="btn-primary" style="background:white; color:#075E54; margin-top:20px; display:inline-block;">Chat via WhatsApp →</a>
+            </div>
+        `;
+        document.getElementById('app').innerHTML = html;
+    }
+    
+    function renderCards(items, type) {
+        if(!items.length) return '<div class="skeleton" style="height:300px;"></div>';
+        return items.map(item => {
+            if(type === 'tour') {
+                return `<a class="card" href="detail.html?id=${item.id}&type=tour">
+                            <img class="card-img" src="${item.image || 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg'}" alt="${item.title}">
+                            <div class="card-content">
+                                <div class="card-title">${item.title}</div>
+                                <div class="card-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                                <div class="card-detail"><i class="far fa-clock"></i> ${item.duration || '3D2N'}</div>
+                            </div>
+                        </a>`;
+            } else {
+                return `<a class="card" href="detail.html?id=${item.id}&type=villa">
+                            <img class="card-img" src="${item.image || 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg'}" alt="${item.name}">
+                            <div class="card-content">
+                                <div class="card-title">${item.name}</div>
+                                <div class="card-price">Rp ${item.price.toLocaleString('id-ID')} / malam</div>
+                                <div class="card-detail"><i class="fas fa-map-marker-alt"></i> ${item.location || 'Bali'}</div>
+                            </div>
+                        </a>`;
+            }
+        }).join('');
+    }
+    
+    async function renderTourPage() {
+        let tours = await fetchTours();
+        const renderTourList = (data) => {
+            return `<div class="container section">
+                        <h2 class="section-title">Paket Wisata Eksklusif</h2>
+                        <div class="filter-bar" id="filter-bar">
+                            <button class="filter-btn active" data-filter="all">Semua</button>
+                            <button class="filter-btn" data-filter="short">Short Trip</button>
+                            <button class="filter-btn" data-filter="long">Extended</button>
+                        </div>
+                        <div class="grid" id="tour-list">${data.map(t => `
+                            <a class="card" href="detail.html?id=${t.id}&type=tour">
+                                <img class="card-img" src="${t.image || 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg'}" alt="${t.title}">
+                                <div class="card-content">
+                                    <div class="card-title">${t.title}</div>
+                                    <div class="card-price">Rp ${t.price.toLocaleString('id-ID')}</div>
+                                    <div class="card-detail"><i class="far fa-clock"></i> ${t.duration || '3D2N'}</div>
+                                    <div style="margin-top:12px;"><span class="btn-outline">View Detail →</span></div>
+                                </div>
+                            </a>`).join('')}</div>
+                    </div>`;
+        };
+        document.getElementById('app').innerHTML = renderTourList(tours);
+        // Filter sederhana
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                let allTours = await fetchTours();
+                let filtered = allTours;
+                if(filter === 'short') filtered = allTours.filter(t => (t.duration && t.duration.includes('2D')) || t.price < 2000000);
+                if(filter === 'long') filtered = allTours.filter(t => (t.duration && t.duration.includes('4D')) || t.price > 3000000);
+                document.getElementById('tour-list').innerHTML = filtered.map(t => `
+                    <a class="card" href="detail.html?id=${t.id}&type=tour">
+                        <img class="card-img" src="${t.image || 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg'}">
+                        <div class="card-content">
+                            <div class="card-title">${t.title}</div>
+                            <div class="card-price">Rp ${t.price.toLocaleString('id-ID')}</div>
+                            <div class="card-detail">${t.duration || '3D2N'}</div>
+                            <div><span class="btn-outline">View Detail</span></div>
+                        </div>
+                    </a>`).join('');
+            });
+        });
+    }
+    
+    async function renderVillaPage() {
+        let villas = await fetchVillas();
+        const html = `<div class="container section">
+                        <h2 class="section-title">Villa Mewah & Private</h2>
+                        <div class="grid">${villas.map(v => `
+                            <a class="card" href="detail.html?id=${v.id}&type=villa">
+                                <img class="card-img" src="${v.image || 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg'}" alt="${v.name}">
+                                <div class="card-content">
+                                    <div class="card-title">${v.name}</div>
+                                    <div class="card-price">Rp ${v.price.toLocaleString('id-ID')} / night</div>
+                                    <div class="card-detail"><i class="fas fa-map-marker-alt"></i> ${v.location || 'Bali'}</div>
+                                    <div style="margin-top:12px;"><span class="btn-outline">View Detail →</span></div>
+                                </div>
+                            </a>`).join('')}</div>
+                    </div>`;
+        document.getElementById('app').innerHTML = html;
+    }
+    
+    async function renderDetailPage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = parseInt(urlParams.get('id'));
+        const type = urlParams.get('type');
+        let item = null;
+        if(type === 'tour') {
+            const tours = await fetchTours();
+            item = tours.find(t => t.id === id);
+            if(item) {
+                const itineraryHtml = item.itinerary ? `<div><h3>Itinerary</h3><p>${item.itinerary}</p></div>` : '<div><h3>Itinerary</h3><p>Hari 1: Tiba & city tour, Hari 2: Snorkeling, Hari 3: Relaksasi.</p></div>';
+                document.getElementById('app').innerHTML = `
+                    <div class="container section">
+                        <div style="max-width:800px; margin:0 auto;">
+                            <img src="${item.image}" style="width:100%; border-radius:32px; margin-bottom:24px;">
+                            <h1>${item.title}</h1>
+                            <p class="card-price">Rp ${item.price.toLocaleString('id-ID')} / ${item.duration || 'paket'}</p>
+                            <p>${item.description || 'Paket wisata terbaik dengan pemandangan memukau.'}</p>
+                            ${itineraryHtml}
+                            <div style="margin-top:32px;">
+                                <a href="https://wa.me/6281234567890?text=Saya%20ingin%20booking%20tour%20${encodeURIComponent(item.title)}" class="btn-primary" target="_blank">📲 Book via WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        } else if(type === 'villa') {
+            const villas = await fetchVillas();
+            item = villas.find(v => v.id === id);
+            if(item) {
+                document.getElementById('app').innerHTML = `
+                    <div class="container section">
+                        <div style="max-width:800px; margin:0 auto;">
+                            <img src="${item.image}" style="width:100%; border-radius:32px; margin-bottom:24px;">
+                            <h1>${item.name}</h1>
+                            <p class="card-price">Rp ${item.price.toLocaleString('id-ID')} / malam</p>
+                            <p><i class="fas fa-map-marker-alt"></i> ${item.location}</p>
+                            <p>${item.description || 'Villa eksklusif dengan fasilitas lengkap.'}</p>
+                            <div><h3>Fasilitas</h3><p>${item.facilities || 'Kolam renang pribadi, AC, Wi-Fi, Dapur lengkap, Sarapan.'}</p></div>
+                            <div style="margin-top:32px;">
+                                <a href="https://wa.me/6281234567890?text=Saya%20ingin%20booking%20villa%20${encodeURIComponent(item.name)}" class="btn-primary" target="_blank">🏡 Book via WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        if(!item) document.getElementById('app').innerHTML = '<div class="container section"><h2>Data tidak ditemukan</h2></div>';
+    }
+    
+    function route() {
+        const page = getPage();
+        if(page === 'home') renderHome();
+        else if(page === 'tour') renderTourPage();
+        else if(page === 'villa') renderVillaPage();
+        else if(page === 'detail') renderDetailPage();
+        else renderHome();
+    }
+    
+    window.addEventListener('DOMContentLoaded', route);
+    window.addEventListener('popstate', route);
+</script>
+</body>
+</html>
